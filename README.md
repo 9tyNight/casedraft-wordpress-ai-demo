@@ -1,31 +1,26 @@
-# CaseDraft
+# CitePress AI
 
-CaseDraft is an interactive proof of concept for converting a subject name and a small set of source URLs into a source-backed WordPress draft. It mirrors the editorial workflow of a WordPress custom post type using Secure Custom Fields (SCF).
+CitePress AI is a polished interactive demo of a source-backed WordPress content drafting workflow. It turns a topic and trusted reference URLs into an editable editorial brief with SEO fields, citations, evidence states, and a simulated WordPress draft handoff.
 
-## Demo workflow
+## Complete demo workflow
 
-1. Enter a subject name and source URLs.
-2. Analyze the sources.
-3. Review and edit extracted profile fields.
-4. Inspect field-level citations and conflicting claims.
-5. Save the result as a simulated WordPress draft.
+1. Define a working title and add reference URLs.
+2. Generate a structured content brief.
+3. Review editable SEO, outline, claim, and copy fields.
+4. Filter fields by supported, conflicting, or missing evidence.
+5. Save the completed result as a simulated WordPress draft.
 
-The public demo uses seeded data and simulated processing so it works without credentials.
+The public demo uses seeded data and simulated processing so it works without credentials. Production delivery can connect the interface to a WordPress plugin, a server-side AI endpoint, and explicit custom-field mappings.
 
-## Production WordPress architecture
+## Included experience
 
-- A small WordPress plugin adds a dedicated admin screen.
-- A nonce-protected REST endpoint accepts the subject and source URLs.
-- Server-side code fetches approved public pages with SSRF protection, response limits, MIME validation, and timeouts.
-- An AI model returns strict JSON matching a fixed field schema.
-- PHP validates and normalizes every value before mapping it to explicit SCF field keys.
-- The plugin creates a custom post with `post_status` set to `draft`.
-- Source URLs, supporting evidence, conflicts, warnings, schema version, and extraction timestamp are retained for editorial review.
-- Publishing always remains a human action.
-
-## Fields represented
-
-Gender, DOB, convictions, accomplices, date of crime, location, date of arrest, details, confirmed victims, suspected victims, method, motive, sentence, current whereabouts, case summary, number of victims, and race.
+- Responsive WordPress-style administration interface
+- Controlled source and content fields
+- Loading, empty, review, and saved states
+- Field-level citations and evidence filters
+- Human-review guardrails
+- Keyboard-visible focus states and reduced-motion support
+- Desktop, tablet, and mobile layouts
 
 ## Local development
 
@@ -34,18 +29,12 @@ npm install
 npm run dev
 ```
 
-## Build
+## Production build
 
 ```bash
 npm run build
 ```
 
-## Important safeguards
+## Production integration boundaries
 
-- Facts must cite one or more submitted sources.
-- Unsupported values remain blank rather than being inferred.
-- Conflicting claims remain visible.
-- Allegations and convictions must be represented separately in a production schema.
-- Remote URL fetching must block private networks, local hosts, unsupported protocols, unsafe redirects, and oversized responses.
-- Page content is untrusted input and cannot override extraction instructions.
-- The generated post is always saved as a draft.
+This repository is a client-facing product demo. A live WordPress implementation should add authenticated REST endpoints, nonce verification, SSRF-safe URL fetching, schema validation, explicit custom-field keys, rate limiting, secure credential storage, and server-side draft creation. Publishing should remain a human action.
