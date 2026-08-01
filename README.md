@@ -12,6 +12,18 @@ CitePress AI is a polished interactive demo of a source-backed WordPress content
 
 The public demo uses seeded data and simulated processing so it works without credentials. Production delivery can connect the interface to a WordPress plugin, a server-side AI endpoint, and explicit custom-field mappings.
 
+## Optional image planning boundary
+
+CitePress AI models the source-backed content brief and simulated WordPress
+draft handoff. A production publishing workflow may still need a separate step
+for selecting images, checking licenses and attribution, reviewing alt
+text/captions, and deciding Gutenberg image placement before a post is handed
+to WordPress.
+
+[Pictovap](https://github.com/yoldaolmak/Pictovap) is a compatible CLI-first
+framework for that adjacent step: Markdown article → visual brief → image
+candidate scoring → provenance pack → editor report → CMS placement plan.
+
 ## Included experience
 
 - Responsive WordPress-style administration interface
